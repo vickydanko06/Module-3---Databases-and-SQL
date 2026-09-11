@@ -1,0 +1,6 @@
+DateTime==6.0
+greenlet==3.5.5
+pytz==2026.3.post1
+SQLAlchemy==2.0.52
+typing_extensions==4.16.0
+zope.interface==8.6
