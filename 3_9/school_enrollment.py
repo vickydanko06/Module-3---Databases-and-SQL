@@ -96,18 +96,20 @@ class Course(Base):
     # TODO: students = relationship("Student", secondary=enrollments, back_populates="courses")
     pass
     id: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = mapped_column(nullable=True)
+    title: Mapped[str] = mapped_column(nullable=False)
     credits: Mapped[int] = mapped_column(default=3)
     department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"))
-    teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id"),nullable=True)
+    teacher_id: Mapped[Optional[int]] = mapped_column(
+    ForeignKey("teachers.id"), nullable=True
+)
 
     department: Mapped["Department"] = relationship(
         back_populates="courses"
     )
 
-    teacher: Mapped["Teacher"] = relationship(
-        back_populates="courses"
-    )
+    teacher: Mapped[Optional["Teacher"]] = relationship(
+    back_populates="courses"
+)
 
     students: Mapped[list["Student"]] = relationship(
         secondary=enrollments,
@@ -166,7 +168,8 @@ if __name__ == "__main__":
         alice = Student(name="Alice Chen",   email="alice@uni.edu", year=2)
         bob   = Student(name="Bob Martinez", email="bob@uni.edu",   year=1)
         carol = Student(name="Carol Singh",  email="carol@uni.edu", year=3)
-        session.add_all([alice, bob, carol])
+        frank = Student(name="Frank Davis", email="frank@uni.edu", year=4)
+        session.add_all([alice, bob, carol,frank])
         session.flush()
 
         # Enroll students in courses
@@ -197,7 +200,7 @@ if __name__ == "__main__":
 
     if alice:
         for course in alice.courses:
-            print(f"  {course.title}")d
+            print(f"  {course.title}")
 
 
 
